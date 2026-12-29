@@ -1,69 +1,100 @@
+
 export interface Experience {
+  id: string;
   period: string;
   role: string;
   company: string;
+  type: "professional" | "independent";
   description: string;
+  responsibilities: string[];
   technologies: string[];
   featured?: boolean;
 }
 
 export const experiences: Experience[] = [
   {
-    period: "2024 — PRESENT",
-    role: "Full Stack Developer",
-    company: "Independent / Projects",
+    id: "independent-development",
+    period: "2024 — Atual",
+    role: "Desenvolvedor Full Stack",
+    company: "Projetos independentes",
+    type: "independent",
     description:
-      "Desenvolvimento de aplicações web e sistemas de negócio com foco em arquitetura, APIs, banco de dados e experiência de usuário.",
+      "Desenvolvimento independente de aplicações web e sistemas de negócio, trabalhando na construção de interfaces, funcionalidades, integrações e estruturas de dados.",
+    responsibilities: [
+      "Desenvolvimento de aplicações com Next.js e React.",
+      "Implementação de funcionalidades e APIs utilizando PHP e Node.js.",
+      "Modelagem e integração com bancos de dados relacionais.",
+      "Versionamento e organização de projetos com Git e GitHub.",
+    ],
     technologies: [
       "Next.js",
+      "React",
       "TypeScript",
+      "JavaScript",
       "PHP",
       "Node.js",
       "PostgreSQL",
+      "Git",
     ],
     featured: true,
   },
   {
-    period: "EXPERIENCE",
-    role: "Engenharia Clínica",
-    company: "Hospital Memorial UNINGÁ",
+    id: "instituto-oncologia",
+    period: "Out/2024 — Dez/2024",
+    role: "Técnico em Sistemas",
+    company: "Instituto de Oncologia e Hematologia Maringá Ltda.",
+    type: "professional",
     description:
-      "Atuação em ambiente hospitalar com manutenção preventiva e corretiva, controle de equipamentos, suporte técnico e resolução de problemas em sistemas críticos.",
-    technologies: [
-      "Infraestrutura",
-      "Suporte",
-      "Manutenção",
-      "Sistemas",
+      "Atuação com suporte e análise de sistemas em ambiente hospitalar, auxiliando na identificação de problemas, atendimento de chamados e manutenção da continuidade operacional.",
+    responsibilities: [
+      "Análise e suporte ao sistema hospitalar MV.",
+      "Atendimento e acompanhamento de chamados técnicos.",
+      "Identificação de falhas e apoio na resolução de problemas.",
+      "Suporte aos usuários e às rotinas dos sistemas.",
     ],
-    featured: false,
-  },
-  {
-    period: "EXPERIENCE",
-    role: "Suporte Técnico & Infraestrutura",
-    company: "Tecnologia / Operações",
-    description:
-      "Experiência com suporte a usuários, configuração de ambientes, redes, hardware, software e resolução de incidentes técnicos.",
     technologies: [
-      "Linux",
-      "Redes",
-      "Hardware",
-      "Windows",
+      "Sistema MV",
+      "Suporte a sistemas",
+      "Atendimento técnico",
       "Troubleshooting",
     ],
-    featured: false,
+    featured: true,
   },
   {
-    period: "EARLIER",
-    role: "Operações & Atendimento",
-    company: "Experiências profissionais anteriores",
+    id: "hospital-memorial",
+    period: "Set/2022 — Fev/2024",
+    role: "Técnico de Informática",
+    company: "Hospital Memorial UNINGÁ",
+    type: "professional",
     description:
-      "Experiências que desenvolveram disciplina operacional, atendimento, organização, comunicação e capacidade de trabalhar sob pressão.",
-    technologies: [
-      "Atendimento",
-      "Operações",
-      "Organização",
-      "Processos",
+      "Atuação em suporte técnico e infraestrutura de TI em ambiente hospitalar, com atendimento aos usuários, manutenção de equipamentos, suporte ao sistema Tasy e atividades relacionadas à Engenharia Clínica.",
+    responsibilities: [
+      "Suporte remoto a médicos, enfermeiros, diretoria e demais usuários.",
+      "Manutenção de computadores, equipamentos e redes.",
+      "Suporte e acompanhamento de rotinas no sistema Tasy.",
+      "Apoio às atividades de Engenharia Clínica.",
+      "Organização de documentação e acompanhamento de manutenções preventivas e corretivas de equipamentos hospitalares.",
     ],
-    featured: false,
+    technologies: [
+      "Tasy",
+      "Infraestrutura de TI",
+      "Redes",
+      "Windows",
+      "Suporte técnico",
+      "Engenharia Clínica",
+    ],
+    featured: true,
   },
 ];
+
+export const featuredExperiences = experiences.filter(
+  (experience) => experience.featured,
+);
+
+export const professionalExperiences = experiences.filter(
+  (experience) => experience.type === "professional",
+);
+
+export const independentExperiences = experiences.filter(
+  (experience) => experience.type === "independent",
+);

@@ -5,43 +5,42 @@ export const portfolio: PortfolioData = {
   profile: {
     name: "Anderson Henrique Moz",
     role: "Desenvolvedor Full Stack",
-    location: "Maringá, Paraná, Brasil",
+    location: "Paiçandu e Maringá, Paraná, Brasil",
     description:
-      "Desenvolvedor Full Stack e acadêmico em Análise e Desenvolvimento de Sistemas, com experiência em desenvolvimento de aplicações web, sistemas de negócio, suporte técnico, infraestrutura de TI e Engenharia Clínica.",
-    availability: "Aberto a oportunidades",
-    email: "andersonmoz2018@gmail.com",
-    github: "https://github.com/andersonmoz",
-    linkedin: "https://www.linkedin.com/in/andersonmoz",
+      "Desenvolvedor Full Stack e acadêmico de Análise e Desenvolvimento de Sistemas. Atua no desenvolvimento de aplicações web, sistemas de negócio e integrações, combinando conhecimentos em Next.js, React, TypeScript, PHP, Node.js e PostgreSQL com experiência prática em suporte técnico e infraestrutura de TI.",
+    availability: "CLT · PJ · Freelance",
+    email: "andersonmoz2018@outlook.com",
+    github: "https://github.com/AndersonHMoz",
+    linkedin: "https://www.linkedin.com/in/anderson-moz/",
   },
 
   metrics: [
     {
-      value: "01",
-      label: "Projeto principal",
+      value: "Full Stack",
+      label: "Desenvolvimento",
     },
     {
-      value: "Full Stack",
-      label: "Atuação",
+      value: "Next.js",
+      label: "Stack principal",
     },
     {
       value: "ADS",
-      label: "Formação",
+      label: "Graduação em andamento",
     },
     {
-      value: "2026",
-      label: "Atual",
+      value: "2027",
+      label: "Conclusão prevista",
     },
   ],
 
   social: [
     {
       label: "GitHub",
-      href: "https://github.com/andersonmoz",
+      href: "https://github.com/AndersonHMoz",
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/andersonmoz",
+      href: "https://www.linkedin.com/in/anderson-moz/",
     },
   ],
 };
-

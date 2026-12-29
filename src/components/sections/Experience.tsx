@@ -1,144 +1,75 @@
-﻿"use client";
+﻿
+"use client";
 
 import { motion } from "framer-motion";
 import {
-  BriefcaseBusiness,
-  Building2,
   Code2,
-  HardHat,
+  GraduationCap,
+  Hospital,
   Laptop,
-  Network,
   Server,
-  Wrench,
+  Wrench
 } from "lucide-react";
 
 type ExperienceItem = {
-  year: string;
-  label: string;
+  period: string;
+  category: string;
   role: string;
   company: string;
   description: string;
-  technologies: string[];
+  activities: string[];
   icon: React.ComponentType<{ size?: number; strokeWidth?: number }>;
-  featured?: boolean;
-  current?: boolean;
 };
 
 const experiences: ExperienceItem[] = [
   {
-    year: "2017",
-    label: "PRIMEIROS PASSOS",
-    role: "Auxiliar de Escritório",
-    company: "Experiência profissional inicial",
+    period: "OUT — DEZ / 2024",
+    category: "SISTEMAS HOSPITALARES",
+    role: "Técnico em Sistemas",
+    company: "Instituto de Oncologia e Hematologia Maringá Ltda.",
     description:
-      "Primeiro contato com o ambiente profissional, desenvolvendo organização, responsabilidade, rotina administrativa e atenção aos processos.",
-    technologies: ["Organização", "Processos", "Atendimento", "Rotina"],
-    icon: BriefcaseBusiness,
+      "Atuação com suporte ao sistema de gestão hospitalar MV, atendimento aos usuários e acompanhamento de chamados relacionados ao funcionamento do sistema.",
+    activities: [
+      "Sistema hospitalar MV",
+      "Atendimento de chamados",
+      "Suporte aos usuários",
+      "Análise e correções",
+    ],
+    icon: Hospital,
   },
   {
-    year: "2018 — 2019",
-    label: "OPERAÇÕES",
-    role: "Repositor de Mercadorias",
-    company: "Operações e varejo",
-    description:
-      "Atuação em ambiente operacional, desenvolvendo disciplina, agilidade, organização e capacidade de trabalhar seguindo processos e metas.",
-    technologies: ["Operações", "Logística", "Organização", "Processos"],
-    icon: Building2,
-  },
-  {
-    year: "2020 — 2021",
-    label: "LOGÍSTICA",
-    role: "Auxiliar de Transporte",
-    company: "RodoNaves Transportes e Encomendas",
-    description:
-      "Experiência em operações logísticas e movimentação de cargas, trabalhando em uma rotina que exige organização, responsabilidade e cumprimento de processos.",
-    technologies: ["Logística", "Operações", "Processos", "Responsabilidade"],
-    icon: HardHat,
-  },
-  {
-    year: "2022 — 2024",
-    label: "TECNOLOGIA",
+    period: "SET / 2022 — FEV / 2024",
+    category: "TECNOLOGIA E INFRAESTRUTURA",
     role: "Técnico de Informática",
-    company: "UNINGÁ — Unidade de Ensino Superior Ingá",
+    company: "Unidade de Ensino Superior Ingá Ltda. — UNINGÁ",
     description:
-      "Entrada profissional consolidada em tecnologia, atuando com suporte, infraestrutura, manutenção de equipamentos, sistemas e resolução de problemas em ambiente corporativo.",
-    technologies: [
-      "Infraestrutura",
-      "Suporte",
-      "Hardware",
-      "Sistemas",
-      "Redes",
+      "Atuação no suporte de tecnologia em ambiente hospitalar e educacional, com manutenção de computadores e redes, suporte remoto aos profissionais e auxílio ao sistema de gestão hospitalar Tasy.",
+    activities: [
+      "Manutenção preventiva e corretiva",
+      "Suporte remoto a médicos e equipes",
+      "Redes e computadores",
+      "Sistema hospitalar Tasy",
+      "Impressoras e suprimentos",
+      "Documentação de Engenharia Clínica",
     ],
     icon: Server,
-    featured: true,
   },
+];
+
+const independentWork = [
   {
-    year: "2022 — 2024",
-    label: "AMBIENTE CRÍTICO",
-    role: "Engenharia Clínica",
-    company: "Hospital Memorial UNINGÁ",
-    description:
-      "Atuação em conjunto com a área de tecnologia dentro do ambiente hospitalar, acompanhando equipamentos, manutenção preventiva e corretiva, diagnóstico de falhas e continuidade operacional.",
-    technologies: [
-      "Engenharia Clínica",
-      "Diagnóstico",
-      "Manutenção",
-      "Equipamentos",
-      "Ambiente Hospitalar",
-    ],
-    icon: Wrench,
-    featured: true,
-  },
-  {
-    year: "2024",
-    label: "SUPORTE ESPECIALIZADO",
-    role: "Analista de Suporte Técnico",
-    company: "Intersul Telecom Comunicações",
-    description:
-      "Atuação com suporte técnico e resolução de problemas, ampliando a experiência com diagnóstico, atendimento e sustentação de ambientes tecnológicos.",
-    technologies: [
-      "Suporte Técnico",
-      "Troubleshooting",
-      "Sistemas",
-      "Atendimento",
-    ],
-    icon: Network,
-  },
-  {
-    year: "2024 — HOJE",
-    label: "ENGENHARIA DE SOFTWARE",
-    role: "Full Stack Developer",
-    company: "Projetos independentes · MEI",
-    description:
-      "Transição para engenharia de software, construindo aplicações web, APIs e sistemas de negócio. Atuação desde a definição da solução até arquitetura, desenvolvimento, banco de dados, autenticação e regras de negócio.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "PHP",
-      "Node.js",
-      "PostgreSQL",
-    ],
     icon: Code2,
-    featured: true,
-    current: true,
+    title: "Desenvolvimento Full Stack",
+    description:
+      "Projetos independentes envolvendo aplicações web, interfaces, funcionalidades de backend e integração com bancos de dados.",
+    technologies: ["Next.js", "React", "TypeScript", "Node.js"],
   },
   {
-    year: "AGORA",
-    label: "CONSTRUINDO PRODUTOS",
-    role: "Software & Business Systems",
-    company: "Projetos próprios",
-    description:
-      "Desenvolvimento de produtos digitais e sistemas orientados a problemas reais. Atualmente construindo um ERP e aplicações web com foco em arquitetura, escalabilidade, experiência do usuário e processos de negócio.",
-    technologies: [
-      "ERP SaaS",
-      "Web Apps",
-      "APIs",
-      "Arquitetura",
-      "Business Systems",
-    ],
     icon: Laptop,
-    featured: true,
-    current: true,
+    title: "Sistemas de negócio",
+    description:
+      "Desenvolvimento de projetos próprios voltados à organização de processos, cadastros, operações e necessidades de negócio.",
+    technologies: ["PHP", "PostgreSQL", "APIs", "Sistemas web"],
   },
 ];
 
@@ -146,296 +77,265 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative overflow-hidden border-t border-white/6 py-24 sm:py-28 lg:py-32"
+      aria-labelledby="experience-title"
+      className="relative overflow-hidden border-t border-white/[0.07] py-24 sm:py-28 lg:py-32"
     >
       {/* Ambient background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-      >
-        <div className="absolute left-[5%] top-[18%] h-80 w-80 rounded-full bg-lime-300/2.5 blur-[130px]" />
-        <div className="absolute right-[5%] bottom-[10%] h-96 w-96 rounded-full bg-cyan-400/2 blur-[150px]" />
-      </div>
+        className="pointer-events-none absolute -left-48 top-20 h-96 w-96 rounded-full bg-violet-500/[0.07] blur-[140px]"
+      />
 
-      <div className="container">
-        {/* Header */}
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-48 bottom-20 h-96 w-96 rounded-full bg-blue-500/[0.06] blur-[140px]"
+      />
+
+      <div className="container relative z-10">
+        {/* Heading */}
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div>
-            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-lime-300">
-              My trajectory
-            </span>
+            <span className="eyebrow">Experiência profissional</span>
 
-            <h2 className="mt-5 max-w-xl text-4xl font-bold leading-[0.9] tracking-[-0.06em] text-white sm:text-5xl lg:text-6xl">
-              Uma trajetória
+            <h2
+              id="experience-title"
+              className="mt-6 max-w-xl text-4xl font-semibold leading-[0.98] tracking-[-0.06em] text-white sm:text-5xl lg:text-6xl"
+            >
+              Experiência real.
               <br />
-              que virou
-              <br />
-              <span className="text-white/35">engenharia.</span>
+              <span className="bg-gradient-to-r from-violet-300 to-blue-300 bg-clip-text text-transparent">
+                Visão de tecnologia.
+              </span>
             </h2>
           </div>
 
-          <div className="max-w-2xl lg:pt-3">
-            <p className="text-base leading-7 text-white/60 sm:text-lg sm:leading-8">
-              Minha carreira não começou no código. Começou na operação,
-              passou por atendimento, logística, suporte, infraestrutura e
-              ambiente hospitalar — até chegar à engenharia de software.
+          <div className="max-w-2xl lg:pt-4">
+            <p className="text-base leading-8 text-white/60 sm:text-lg">
+              Minha experiência profissional reúne suporte técnico,
+              infraestrutura e sistemas hospitalares. Esse contato direto
+              com operações reais também influencia a forma como desenvolvo
+              software e penso em soluções.
             </p>
 
-            <p className="mt-5 text-sm leading-7 text-white/35 sm:text-base">
-              Cada etapa trouxe uma perspectiva diferente sobre como problemas
-              acontecem na prática. Hoje uso essa experiência para construir
-              sistemas que não apenas funcionam, mas fazem sentido para quem
-              precisa utilizá-los.
+            <p className="mt-5 text-sm leading-7 text-white/40 sm:text-base">
+              Além da experiência profissional, desenvolvo projetos
+              independentes com tecnologias web, explorando frontend,
+              backend, bancos de dados e sistemas de negócio.
             </p>
           </div>
         </div>
 
-        {/* Timeline */}
-        <div className="relative mt-20 sm:mt-24">
-          {/* Main timeline line */}
-          <div
-            aria-hidden="true"
-            className="absolute bottom-0 left-3.75 top-0 w-px bg-linear-to-b from-lime-300/60 via-white/10 to-transparent sm:left-4.75"
-          />
+        {/* Professional experience */}
+        <div className="mt-16 sm:mt-20">
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-violet-300">
+                01 / Histórico profissional
+              </span>
 
-          <div className="space-y-0">
-            {experiences.map((experience, index) => {
-              const Icon = experience.icon;
+              <h3 className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                Trajetória em tecnologia
+              </h3>
+            </div>
 
-              return (
-                <motion.article
-                  key={`${experience.role}-${experience.year}-${index}`}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.6,
-                    delay: Math.min(index * 0.04, 0.2),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="group relative grid grid-cols-[32px_1fr] gap-6 sm:grid-cols-[40px_1fr] sm:gap-8 lg:grid-cols-[40px_150px_1fr] lg:gap-10"
-                >
-                  {/* Timeline marker */}
-                  <div className="relative flex justify-center">
-                    <div
-                      className={`relative z-10 mt-1 flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-500 sm:h-10 sm:w-10 ${
-                        experience.current
-                          ? "border-lime-300/50 bg-[#0a0b0d] text-lime-300 shadow-[0_0_25px_rgba(216,255,62,0.12)] group-hover:border-lime-300 group-hover:shadow-[0_0_35px_rgba(216,255,62,0.2)]"
-                          : experience.featured
-                            ? "border-white/20 bg-[#0a0b0d] text-white/70 group-hover:border-lime-300/40 group-hover:text-lime-300"
-                            : "border-white/10 bg-[#090a0d] text-white/30 group-hover:border-white/25 group-hover:text-white/60"
-                      }`}
-                    >
+            <span className="rounded-full border border-white/10 px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.12em] text-white/35">
+              Experiências profissionais
+            </span>
+          </div>
+
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="absolute bottom-8 left-5 top-8 w-px bg-gradient-to-b from-violet-400/50 via-blue-400/20 to-transparent sm:left-6"
+            />
+
+            <div className="space-y-4">
+              {experiences.map((experience, index) => {
+                const Icon = experience.icon;
+
+                return (
+                  <motion.article
+                    key={experience.role}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: index * 0.08,
+                    }}
+                    className="group relative grid gap-5 rounded-2xl border border-white/[0.08] bg-[#10111b]/75 p-5 transition-all duration-300 hover:border-violet-300/25 hover:bg-[#131421] sm:grid-cols-[52px_1fr] sm:gap-7 sm:p-8"
+                  >
+                    <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl border border-violet-300/20 bg-[#151522] text-violet-300 transition-colors group-hover:border-violet-300/40 group-hover:bg-violet-400/10">
                       <Icon
-                        size={14}
+                        size={18}
                         strokeWidth={1.6}
                         aria-hidden="true"
                       />
-
-                      {experience.current && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 animate-ping rounded-full border border-lime-300/20"
-                        />
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Year */}
-                  <div className="hidden pt-1 lg:block">
-                    <span
-                      className={`font-mono text-[9px] font-medium uppercase tracking-[0.14em] ${
-                        experience.current
-                          ? "text-lime-300"
-                          : experience.featured
-                            ? "text-white/50"
-                            : "text-white/25"
-                      }`}
-                    >
-                      {experience.year}
-                    </span>
-
-                    <span className="mt-2 block font-mono text-[7px] uppercase tracking-[0.16em] text-white/15">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  {/* Content */}
-                  <div className="pb-14 sm:pb-16 lg:pb-20">
-                    {/* Mobile year */}
-                    <div className="mb-3 lg:hidden">
-                      <span
-                        className={`font-mono text-[9px] font-medium uppercase tracking-[0.15em] ${
-                          experience.current
-                            ? "text-lime-300"
-                            : experience.featured
-                              ? "text-white/50"
-                              : "text-white/25"
-                        }`}
-                      >
-                        {experience.year}
-                      </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/25">
-                        {experience.label}
-                      </span>
-
-                      {experience.current && (
-                        <span className="inline-flex items-center gap-2 border border-lime-300/20 bg-lime-300/4 px-2.5 py-1 font-mono text-[7px] uppercase tracking-[0.14em] text-lime-300">
-                          <span className="h-1.5 w-1.5 rounded-full bg-lime-300 shadow-[0_0_8px_rgba(216,255,62,0.7)]" />
-                          Atual
-                        </span>
-                      )}
-                    </div>
-
-                    <h3
-                      className={`mt-3 text-2xl font-bold leading-tight tracking-[-0.045em] sm:text-3xl ${
-                        experience.current
-                          ? "text-white"
-                          : "text-white/90 group-hover:text-white"
-                      }`}
-                    >
-                      {experience.role}
-                    </h3>
-
-                    <p className="mt-1.5 text-xs font-medium text-white/35 sm:text-sm">
-                      {experience.company}
-                    </p>
-
-                    <p className="mt-5 max-w-2xl text-sm leading-7 text-white/40 sm:text-base sm:leading-8">
-                      {experience.description}
-                    </p>
-
-                    {/* Technologies */}
-                    <div className="mt-6 flex max-w-3xl flex-wrap gap-1.5">
-                      {experience.technologies.map((technology) => (
-                        <span
-                          key={technology}
-                          className={`border px-2.5 py-1.5 font-mono text-[7px] uppercase tracking-[0.12em] transition-all duration-300 sm:text-[8px] ${
-                            experience.current
-                              ? "border-lime-300/15 bg-lime-300/2.5 text-white/40 group-hover:border-lime-300/30 group-hover:text-white/60"
-                              : experience.featured
-                                ? "border-white/10 bg-white/2 text-white/30 group-hover:border-white/20 group-hover:text-white/50"
-                                : "border-white/6 text-white/20 group-hover:border-white/12 group-hover:text-white/35"
-                          }`}
-                        >
-                          {technology}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Current availability */}
-                    {experience.current && experience.year === "2024 — HOJE" && (
-                      <div className="mt-7 flex flex-wrap items-center gap-3 border-l border-lime-300/30 pl-4">
-                        <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-white/30">
-                          Modalidade atual
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-violet-300">
+                          {experience.category}
                         </span>
 
-                        <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.15em] text-white/70">
-                          MEI
-                        </span>
+                        <span className="h-px w-6 bg-white/15" />
 
-                        <span className="text-white/15">·</span>
-
-                        <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.15em] text-lime-300">
-                          Disponível para CLT · PJ
+                        <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/35">
+                          {experience.period}
                         </span>
                       </div>
-                    )}
+
+                      <h4 className="mt-4 text-xl font-semibold tracking-[-0.035em] text-white sm:text-2xl">
+                        {experience.role}
+                      </h4>
+
+                      <p className="mt-2 text-xs font-medium leading-6 text-white/45 sm:text-sm">
+                        {experience.company}
+                      </p>
+
+                      <p className="mt-5 max-w-3xl text-sm leading-7 text-white/50">
+                        {experience.description}
+                      </p>
+
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        {experience.activities.map((activity) => (
+                          <span
+                            key={activity}
+                            className="rounded-md border border-white/[0.08] bg-white/[0.025] px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-white/45"
+                          >
+                            {activity}
+                          </span>
+                        ))}
+                      </div>
+
+                      {index === 1 && (
+                        <div className="mt-6 flex items-start gap-3 border-t border-white/[0.07] pt-5">
+                          <Wrench
+                            size={16}
+                            strokeWidth={1.5}
+                            className="mt-0.5 shrink-0 text-blue-300"
+                            aria-hidden="true"
+                          />
+
+                          <div>
+                            <p className="text-xs font-semibold text-white/75">
+                              Atuação em Engenharia Clínica
+                            </p>
+
+                            <p className="mt-1 text-xs leading-6 text-white/40">
+                              Documentação e acompanhamento de manutenções
+                              preventivas e corretivas dos equipamentos das
+                              unidades hospitalares 1 e 2.
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Independent projects */}
+        <div className="mt-20 border-t border-white/[0.08] pt-12 sm:mt-24">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-blue-300">
+                02 / Desenvolvimento independente
+              </span>
+
+              <h3 className="mt-3 text-2xl font-semibold tracking-[-0.045em] text-white sm:text-3xl">
+                Além da experiência formal.
+              </h3>
+
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-white/40">
+                Projetos próprios para colocar conhecimentos de desenvolvimento
+                em prática e construir soluções digitais.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2 rounded-full border border-blue-300/15 bg-blue-300/[0.05] px-3 py-2">
+              <Code2 size={13} className="text-blue-300" />
+              <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-blue-200/70">
+                Projetos pessoais
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            {independentWork.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <motion.article
+                  key={item.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="rounded-2xl border border-white/[0.08] bg-[#10111b]/65 p-6 transition-colors duration-300 hover:border-blue-300/20 sm:p-8"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-300/15 bg-blue-300/[0.06] text-blue-300">
+                    <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
                   </div>
 
-                  {/* Hover line */}
-                  <div
-                    aria-hidden="true"
-                    className={`absolute bottom-0 left-0 h-px w-0 transition-all duration-700 group-hover:w-full ${
-                      experience.current
-                        ? "bg-linear-to-r from-lime-300/60 via-lime-300/10 to-transparent"
-                        : "bg-linear-to-r from-white/20 via-white/5 to-transparent"
-                    }`}
-                  />
+                  <h4 className="mt-7 text-lg font-semibold text-white">
+                    {item.title}
+                  </h4>
+
+                  <p className="mt-3 text-sm leading-7 text-white/45">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {item.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-md border border-white/[0.08] px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.1em] text-white/40"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
                 </motion.article>
               );
             })}
           </div>
         </div>
 
-        {/* Current position */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-4 border border-white/10 bg-[#090a0d]"
-        >
-          <div className="grid lg:grid-cols-[1fr_auto]">
-            <div className="p-7 sm:p-9 lg:p-10">
-              <div className="flex items-center gap-3">
-                <span className="flex h-2 w-2 rounded-full bg-lime-300 shadow-[0_0_12px_rgba(216,255,62,0.8)]" />
-
-                <span className="font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-lime-300">
-                  Current position
-                </span>
-              </div>
-
-              <h3 className="mt-5 text-2xl font-bold tracking-[-0.045em] text-white sm:text-3xl">
-                Desenvolvedor Full Stack
-              </h3>
-
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-white/40 sm:text-base">
-                Hoje atuo como profissional independente, desenvolvendo
-                aplicações web, sistemas de negócio e produtos próprios.
-                Atualmente construo um projeto ERP enquanto evoluo minha
-                atuação em engenharia de software.
-              </p>
-            </div>
-
-            <div className="border-t border-white/10 p-7 lg:flex lg:min-w-65 lg:items-center lg:border-l lg:border-t-0 lg:p-10">
-              <div>
-                <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-white/25">
-                  Availability
-                </span>
-
-                <div className="mt-4 space-y-2">
-                  <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-lime-300" />
-                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/60">
-                      CLT
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-lime-300" />
-                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/60">
-                      PJ
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-lime-300" />
-                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/60">
-                      Freelance
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
+        {/* Education note */}
+        <div className="mt-5 flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 sm:flex-row sm:items-center sm:p-7">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-300/15 bg-violet-300/[0.06] text-violet-300">
+            <GraduationCap size={20} strokeWidth={1.5} aria-hidden="true" />
           </div>
-        </motion.div>
 
-        {/* Closing statement */}
-        <div className="mt-14 max-w-4xl border-t border-white/6 pt-8 sm:mt-16">
-          <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-lime-300">
-            What I bring
+          <div>
+            <p className="text-sm font-semibold text-white">
+              Aprendizado contínuo
+            </p>
+
+            <p className="mt-1 text-xs leading-6 text-white/40 sm:text-sm">
+              Análise e Desenvolvimento de Sistemas — UniCV. Formação em
+              andamento, com previsão de conclusão em julho de 2027.
+            </p>
+          </div>
+        </div>
+
+        {/* Closing */}
+        <div className="mt-14 max-w-4xl border-t border-white/[0.08] pt-8 sm:mt-16">
+          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-violet-300">
+            O que levo para o desenvolvimento
           </span>
 
-          <p className="mt-4 text-xl font-medium leading-8 tracking-[-0.035em] text-white/55 sm:text-2xl sm:leading-9 lg:text-3xl">
+          <p className="mt-5 text-xl font-medium leading-8 tracking-[-0.035em] text-white/55 sm:text-2xl sm:leading-9 lg:text-3xl">
             <span className="text-white">
-              Não comecei pela tecnologia.
+              Entender a operação também faz parte de desenvolver software.
             </span>{" "}
-            Comecei aprendendo a trabalhar, resolver problemas e entender
-            operações reais — e hoje transformo essa experiência em software.
+            Minha vivência com suporte, infraestrutura e sistemas ajuda a
+            enxergar os problemas além da tela.
           </p>
         </div>
       </div>

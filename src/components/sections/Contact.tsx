@@ -1,20 +1,64 @@
 
 "use client";
 
-import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Code2,
+  Mail,
+  MessageCircle,
+  Workflow,
+} from "lucide-react";
 
 const EMAIL = "andersonmoz2018@outlook.com";
 const WHATSAPP = "5544999686576";
 
 const whatsappMessages = {
   hiring:
-    "Olá, Anderson! Encontrei seu portfólio e gostaria de conversar sobre uma oportunidade profissional. Tenho interesse em conhecer melhor seu perfil e sua disponibilidade.",
+    "Olá, Anderson! Encontrei seu portfólio e gostaria de conversar sobre uma oportunidade profissional. Tenho interesse em conhecer melhor seu perfil.",
   project:
-    "Olá, Anderson! Encontrei seu portfólio e gostaria de conversar sobre um projeto. Tenho uma necessidade de software, automação ou solução digital e gostaria de entender como podemos trabalhar juntos.",
+    "Olá, Anderson! Encontrei seu portfólio e gostaria de conversar sobre um projeto de desenvolvimento de software.",
 };
 
 function createWhatsAppUrl(message: string) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+}
+
+const contactAreas = [
+  {
+    number: "01",
+    icon: Code2,
+    title: "Desenvolvimento",
+    description:
+      "Aplicações web, interfaces, APIs e sistemas de negócio.",
+  },
+  {
+    number: "02",
+    icon: Workflow,
+    title: "Tecnologia aplicada",
+    description:
+      "Integração entre software, processos e necessidades operacionais.",
+  },
+  {
+    number: "03",
+    icon: BriefcaseBusiness,
+    title: "Oportunidades",
+    description:
+      "Atuação profissional em posições CLT, PJ e projetos freelance.",
+  },
+];
+
+function ArrowIcon({ size = 14 }: { size?: number }) {
+  return (
+    <ArrowUpRight
+      size={size}
+      strokeWidth={2}
+      color="currentColor"
+      className="shrink-0 opacity-100"
+      aria-hidden="true"
+    />
+  );
 }
 
 export default function Contact() {
@@ -22,207 +66,253 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="border-t border-white/10 py-20 sm:py-24 lg:py-28"
+      className="relative isolate overflow-hidden border-t border-white/[0.07] py-24 sm:py-32"
     >
-      <div className="container">
-        {/* Header */}
-        <div className="max-w-4xl">
-          <div className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-lime-300"
-            />
+      {/* Background lighting */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-52 top-10 h-[400px] w-[400px] rounded-full bg-violet-600/[0.08] blur-[130px]"
+      />
 
-            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-lime-300">
-              Contato
-            </span>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-52 bottom-0 h-[380px] w-[380px] rounded-full bg-blue-500/[0.06] blur-[130px]"
+      />
+
+      <div className="container relative z-10">
+        {/* Heading */}
+        <div className="max-w-4xl">
+          <div className="eyebrow">
+            <span>Vamos conversar</span>
           </div>
 
-          <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.14em] text-white/40">
-            Aberto a oportunidades e novos projetos
+          <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">
+            Disponível para oportunidades e novos projetos
           </p>
 
           <h2
             id="contact-title"
-            className="mt-6 max-w-4xl text-4xl font-semibold leading-[0.98] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl"
+            className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.06em] text-white sm:text-5xl lg:text-7xl"
           >
-            Tem um problema para resolver?
+            Boas ideias começam
             <br />
-            <span className="text-white/50">
-              Vamos conversar sobre a solução.
+            <span className="bg-gradient-to-r from-violet-300 via-purple-300 to-blue-300 bg-clip-text text-transparent">
+              com uma conversa.
             </span>
           </h2>
 
-          <p className="mt-6 max-w-2xl text-base leading-7 text-white/65 sm:text-lg">
-            Desenvolvo software, sistemas de negócio e automações para
-            transformar necessidades reais em soluções digitais funcionais,
-            organizadas e preparadas para evoluir.
+          <p className="mt-7 max-w-2xl text-sm leading-7 text-white/50 sm:text-base sm:leading-8">
+            Estou aberto a oportunidades profissionais e projetos de
+            desenvolvimento. Se você procura alguém interessado em tecnologia,
+            software e resolução de problemas reais, vamos conversar.
           </p>
         </div>
 
-        {/* Contact options */}
-        <div className="mt-12 grid gap-3 lg:grid-cols-2">
+        {/* Main contact cards */}
+        <div className="mt-14 grid gap-4 lg:grid-cols-2">
           {/* WhatsApp */}
-          <article className="rounded-2xl border border-lime-300/20 bg-lime-300/2.5 p-6 sm:p-7">
-            <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-lime-300">
-                01 / WhatsApp
-              </span>
+          <motion.article
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            className="group relative overflow-hidden rounded-2xl border border-violet-400/20 bg-gradient-to-br from-violet-500/[0.12] via-[#11121e] to-[#0c101c] p-6 sm:p-9"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-violet-500/[0.12] blur-[90px] transition-opacity duration-500 group-hover:opacity-150"
+            />
 
-              <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-white/35">
-                Resposta direta
-              </span>
+            <div className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-300/20 bg-violet-400/10">
+                  <MessageCircle
+                    size={21}
+                    strokeWidth={1.6}
+                    className="text-violet-300"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-violet-200/60">
+                  01 / Contato direto
+                </span>
+              </div>
+
+              <h3 className="mt-10 text-2xl font-semibold tracking-[-0.045em] text-white sm:text-3xl">
+                Vamos falar pelo WhatsApp.
+              </h3>
+
+              <p className="mt-4 max-w-md text-sm leading-7 text-white/50">
+                Escolha o assunto e inicie uma conversa diretamente comigo.
+                A mensagem inicial já estará preparada.
+              </p>
+
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                <a
+                  href={createWhatsAppUrl(whatsappMessages.hiring)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Conversar sobre oportunidade profissional pelo WhatsApp"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-violet-400 px-4 py-3 text-center text-xs font-semibold text-[#090914] transition-all duration-300 hover:-translate-y-1 hover:bg-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#10111b]"
+                >
+                  Oportunidade profissional
+                  <ArrowIcon />
+                </a>
+
+                <a
+                  href={createWhatsAppUrl(whatsappMessages.project)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Conversar sobre projeto pelo WhatsApp"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-center text-xs font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:border-violet-300/30 hover:bg-violet-300/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#10111b]"
+                >
+                  Projeto ou software
+                  <ArrowIcon />
+                </a>
+              </div>
+
+              <p className="mt-5 font-mono text-[9px] uppercase tracking-[0.13em] text-white/30">
+                Atendimento direto / WhatsApp
+              </p>
             </div>
+          </motion.article>
 
-            <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-3xl">
-              Vamos falar diretamente.
-            </h3>
+          {/* Email */}
+          <motion.article
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#10111b]/80 p-6 transition-colors duration-300 hover:border-blue-400/25 sm:p-9"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-blue-500/[0.08] blur-[90px]"
+            />
 
-            <p className="mt-3 max-w-lg text-sm leading-6 text-white/55">
-              Escolha o motivo do contato. O WhatsApp já abrirá com uma
-              mensagem inicial preparada para facilitar a conversa.
-            </p>
+            <div className="relative">
+              <div className="flex items-center justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-300/20 bg-blue-400/[0.08]">
+                  <Mail
+                    size={21}
+                    strokeWidth={1.6}
+                    className="text-blue-300"
+                    aria-hidden="true"
+                  />
+                </div>
 
-            <div className="mt-6 grid gap-2 sm:grid-cols-2">
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-blue-200/60">
+                  02 / Comunicação
+                </span>
+              </div>
+
+              <h3 className="mt-10 text-2xl font-semibold tracking-[-0.045em] text-white sm:text-3xl">
+                Prefere conversar por e-mail?
+              </h3>
+
+              <p className="mt-4 max-w-md text-sm leading-7 text-white/50">
+                Para propostas profissionais, processos seletivos,
+                apresentações e conversas sobre desenvolvimento.
+              </p>
+
               <a
-                href={createWhatsAppUrl(whatsappMessages.hiring)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir WhatsApp para falar sobre oportunidade profissional"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-lime-300 px-4 py-3 text-center text-sm font-bold text-black transition-transform duration-200 hover:-translate-y-0.5 hover:bg-lime-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090a0d]"
+                href={`mailto:${EMAIL}`}
+                aria-label={`Enviar e-mail para ${EMAIL}`}
+                className="mt-8 block rounded-xl border border-white/[0.09] bg-white/[0.035] p-5 transition-all duration-300 hover:border-blue-300/30 hover:bg-blue-300/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
               >
-                <span className="text-[#050506]!">
-                 Oportunidade profissional
+                <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-white/35">
+                  E-mail profissional
+                </span>
+
+                <span className="mt-3 block break-all text-sm font-medium text-white sm:text-base">
+                  {EMAIL}
+                </span>
+
+                <span className="mt-4 inline-flex items-center gap-2 text-xs text-blue-300">
+                  Enviar mensagem
+                  <ArrowIcon />
                 </span>
               </a>
 
-              <a
-                href={createWhatsAppUrl(whatsappMessages.project)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir WhatsApp para falar sobre um projeto"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-center text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090a0d]"
+              <div className="mt-5 flex flex-wrap gap-2">
+                {["CLT", "PJ", "Freelance"].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-md border border-white/[0.08] px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider text-white/40"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.article>
+        </div>
+
+        {/* Areas */}
+        <div className="mt-5 grid overflow-hidden rounded-2xl border border-white/[0.08] bg-[#10111b]/65 sm:grid-cols-3">
+          {contactAreas.map((area, index) => {
+            const Icon = area.icon;
+
+            return (
+              <div
+                key={area.number}
+                className={`p-6 sm:p-7 ${
+                  index !== contactAreas.length - 1
+                    ? "border-b border-white/[0.07] sm:border-b-0 sm:border-r"
+                    : ""
+                }`}
               >
-                Projeto ou automação
-              </a>
-            </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[9px] tracking-[0.15em] text-violet-300/65">
+                    {area.number}
+                  </span>
 
-            <p className="mt-4 font-mono text-[8px] uppercase tracking-[0.13em] text-white/30">
-              Mensagem inicial preenchida automaticamente
-            </p>
-          </article>
+                  <Icon
+                    size={17}
+                    strokeWidth={1.5}
+                    className="text-white/35"
+                    aria-hidden="true"
+                  />
+                </div>
 
-          {/* Email */}
-          <article className="rounded-2xl border border-white/10 bg-[#090a0d] p-6 sm:p-7">
-            <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-white/45">
-                02 / Email
-              </span>
+                <h4 className="mt-7 text-sm font-semibold text-white">
+                  {area.title}
+                </h4>
 
-              <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-white/30">
-                Comunicação formal
-              </span>
-            </div>
-
-            <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-3xl">
-              Para propostas e oportunidades.
-            </h3>
-
-            <p className="mt-3 max-w-lg text-sm leading-6 text-white/55">
-              Uma alternativa para recrutadores, empresas e clientes que
-              preferem iniciar a conversa por e-mail.
-            </p>
-
-            <a
-              href={`mailto:${EMAIL}`}
-              aria-label={`Enviar e-mail para ${EMAIL}`}
-              className="mt-6 block rounded-xl border border-white/10 bg-white/5 p-4 transition-all duration-200 hover:border-white/20 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090a0d]"
-            >
-              <span className="block font-mono text-[8px] uppercase tracking-[0.14em] text-white/35">
-                Email profissional
-              </span>
-
-              <span className="mt-2 block break-all text-sm font-semibold text-white">
-                {EMAIL}
-              </span>
-            </a>
-
-            <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[8px] uppercase tracking-[0.12em] text-white/30">
-              <span>CLT</span>
-              <span aria-hidden="true">·</span>
-              <span>PJ</span>
-              <span aria-hidden="true">·</span>
-              <span>Freelance</span>
-              <span aria-hidden="true">·</span>
-              <span>Projetos</span>
-            </div>
-          </article>
+                <p className="mt-2 text-xs leading-6 text-white/40">
+                  {area.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
 
-        {/* What I can deliver */}
-        <div className="mt-3 grid overflow-hidden rounded-2xl border border-white/10 bg-[#090a0d] sm:grid-cols-3">
-          <div className="border-b border-white/10 p-5 sm:border-b-0 sm:border-r sm:p-6">
-            <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-white/35">
-              Empresas
-            </span>
-
-            <p className="mt-3 text-sm font-semibold text-white">
-              Desenvolvimento
+        {/* Closing */}
+        <div className="mt-12 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-lg font-medium leading-8 tracking-[-0.025em] text-white/55 sm:text-xl">
+              Tecnologia não começa pelo código.
+              <br />
+              <span className="text-white">
+                Começa entendendo o que precisa ser resolvido.
+              </span>
             </p>
 
-            <p className="mt-1.5 text-xs leading-5 text-white/45">
-              Aplicações web, sistemas internos, APIs e produtos digitais.
-            </p>
-          </div>
-
-          <div className="border-b border-white/10 p-5 sm:border-b-0 sm:border-r sm:p-6">
-            <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-white/35">
-              Negócios
-            </span>
-
-            <p className="mt-3 text-sm font-semibold text-white">
-              Automação
-            </p>
-
-            <p className="mt-1.5 text-xs leading-5 text-white/45">
-              Processos manuais transformados em fluxos digitais mais
-              eficientes.
+            <p className="mt-3 text-xs text-white/35">
+              Anderson Moz / Desenvolvedor Full Stack
             </p>
           </div>
 
-          <div className="p-5 sm:p-6">
-            <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-white/35">
-              Recrutadores
-            </span>
-
-            <p className="mt-3 text-sm font-semibold text-white">
-              Full Stack
-            </p>
-
-            <p className="mt-1.5 text-xs leading-5 text-white/45">
-              Frontend, backend, dados, arquitetura e visão de negócio.
-            </p>
-          </div>
-        </div>
-
-        {/* Final statement */}
-        <div className="mt-10 flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-2xl text-lg font-medium leading-7 tracking-[-0.02em] text-white/65 sm:text-xl">
-            <span className="text-white">
-              Boa tecnologia começa entendendo o problema.
-            </span>{" "}
-            Se você tem uma necessidade real, podemos começar por ela.
-          </p>
-
-          <Link
+          <a
             href="#projects"
-            className="shrink-0 self-start font-mono text-[9px] uppercase tracking-[0.16em] text-white/45 underline decoration-white/20 underline-offset-4 transition-colors hover:text-lime-300 hover:decoration-lime-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-300 focus-visible:ring-offset-4 focus-visible:ring-offset-[#090a0d] sm:self-auto"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-white/10 px-4 py-3 font-mono text-[9px] uppercase tracking-[0.14em] text-white/55 transition-all hover:border-violet-300/30 hover:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 sm:self-auto"
           >
-            Ver projetos
-          </Link>
+            Explorar projetos
+            <ArrowIcon size={13} />
+          </a>
         </div>
       </div>
     </section>
   );
 }
-

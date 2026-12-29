@@ -1,91 +1,109 @@
+
 export interface SkillGroup {
+  id: string;
   title: string;
   description: string;
   skills: string[];
+  featured?: boolean;
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Desenvolvimento",
+    id: "development",
+    title: "Desenvolvimento de Software",
     description:
-      "Tecnologias utilizadas na construção de aplicações web e sistemas de negócio.",
+      "Construção de aplicações web, interfaces modernas e funcionalidades para sistemas digitais.",
     skills: [
       "TypeScript",
       "JavaScript",
       "React",
       "Next.js",
-      "Node.js",
       "PHP",
+      "Node.js",
+      "HTML5",
+      "CSS3",
     ],
+    featured: true,
   },
-
   {
-    title: "Backend & APIs",
+    id: "backend",
+    title: "Backend & Integrações",
     description:
-      "Desenvolvimento de serviços, APIs e regras de negócio orientadas a sistemas reais.",
+      "Desenvolvimento de funcionalidades, serviços, APIs e regras de negócio para aplicações.",
     skills: [
-      "REST API",
-      "Next.js Route Handlers",
+      "PHP",
+      "Node.js",
+      "APIs REST",
       "MVC",
       "Autenticação",
       "Regras de negócio",
       "Integrações",
+      "Composer",
     ],
+    featured: true,
   },
-
   {
-    title: "Dados",
+    id: "data",
+    title: "Banco de Dados",
     description:
-      "Modelagem e persistência de dados com foco em consistência, organização e evolução.",
+      "Organização, consulta e persistência de dados em aplicações e sistemas de negócio.",
     skills: [
       "PostgreSQL",
       "SQL",
       "Supabase",
-      "Prisma",
       "Modelagem de dados",
+      "Relacionamentos",
       "Migrations",
     ],
+    featured: true,
   },
-
   {
-    title: "Frontend",
+    id: "frontend",
+    title: "Frontend & Interfaces",
     description:
-      "Construção de interfaces responsivas, componentes reutilizáveis e experiências orientadas ao usuário.",
+      "Desenvolvimento de interfaces responsivas, componentes reutilizáveis e experiências digitais.",
     skills: [
       "React",
       "Next.js",
       "TypeScript",
       "Tailwind CSS",
-      "Responsive Design",
+      "HTML5",
+      "CSS3",
+      "Design responsivo",
       "Acessibilidade",
     ],
   },
-
   {
-    title: "Engenharia",
+    id: "engineering",
+    title: "Engenharia de Software",
     description:
-      "Práticas e ferramentas utilizadas para desenvolver software organizado, sustentável e versionado.",
+      "Práticas de organização, manutenção, versionamento e evolução de projetos de software.",
     skills: [
       "Git",
       "GitHub",
-      "SOLID",
       "Clean Code",
-      "Arquitetura de software",
+      "SOLID",
+      "PSR-4",
+      "Composer",
       "Troubleshooting",
+      "Organização de código",
     ],
   },
-
   {
-    title: "Infraestrutura & TI",
+    id: "infrastructure",
+    title: "Infraestrutura & Operações de TI",
     description:
-      "Experiência complementar em suporte, infraestrutura e diagnóstico de ambientes tecnológicos.",
+      "Experiência prática com suporte técnico, manutenção de ambientes e infraestrutura tecnológica.",
     skills: [
-      "Linux",
       "Windows",
-      "Redes",
+      "Linux",
+      "Redes de computadores",
       "Hardware",
-      "Infraestrutura",
       "Suporte técnico",
+      "Infraestrutura",
+      "Sistemas hospitalares",
+      "Tasy",
+      "MV",
     ],
   },
 ];
@@ -103,8 +121,19 @@ export const engineeringSkills = [
   "APIs REST",
   "Modelagem de dados",
   "Git",
-  "Linux",
-  "SOLID",
+  "GitHub",
   "Clean Code",
+  "SOLID",
+  "PSR-4",
   "Troubleshooting",
+];
+
+export const infrastructureSkills = [
+  "Linux",
+  "Windows",
+  "Redes",
+  "Suporte técnico",
+  "Infraestrutura de TI",
+  "Tasy",
+  "MV",
 ];

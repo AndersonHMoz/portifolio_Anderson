@@ -1,28 +1,35 @@
 
 export interface Certification {
+  id: string;
   title: string;
   institution: string;
   period: string;
-  duration: string;
-  category: string;
+  duration?: string;
+  category: CertificationCategory;
   description: string;
   skills: string[];
-  credentialUrl?: string;
   featured?: boolean;
+  credentialUrl?: string;
 }
 
-const ALURA_CREDENTIAL_URL =
-  "https://cursos.alura.com.br/user/andersonmoz2018/fullCertificate/a2e0ccc26c722e4da0e3c745639ecbdd";
+export type CertificationCategory =
+  | "Desenvolvimento"
+  | "Infraestrutura"
+  | "Cloud"
+  | "Gestão de TI"
+  | "Desenvolvimento profissional"
+  | "Formação complementar";
 
 export const certifications: Certification[] = [
   {
-    title: "Iniciante em Programação G8 - ONE",
-    institution: "Alura · Oracle Next Education",
-    period: "2025",
+    id: "programacao-web",
+    title: "Programação e Desenvolvimento Web",
+    institution: "Alura",
+    period: "2023 — 2025",
     duration: "68h",
-    category: "Programação",
+    category: "Desenvolvimento",
     description:
-      "Formação com fundamentos de lógica de programação, JavaScript, HTML, CSS, Git e GitHub, consolidando a base para desenvolvimento de aplicações web.",
+      "Estudos em lógica de programação, desenvolvimento web e fundamentos de aplicações, trabalhando com HTML, CSS, JavaScript, Git e GitHub.",
     skills: [
       "JavaScript",
       "Lógica de programação",
@@ -30,184 +37,135 @@ export const certifications: Certification[] = [
       "CSS",
       "Git",
       "GitHub",
-      "Responsividade",
     ],
-    credentialUrl: ALURA_CREDENTIAL_URL,
     featured: true,
   },
-
   {
+    id: "rocketseat-development",
+    title: "Desenvolvimento de Software",
+    institution: "Rocketseat",
+    period: "2024 — 2025",
+    category: "Desenvolvimento",
+    description:
+      "Formação complementar e estudos práticos em desenvolvimento de software, com contato com linguagens, frameworks, boas práticas e construção de aplicações.",
+    skills: [
+      "C#",
+      "Java",
+      "PHP",
+      "Node.js",
+      "React",
+      "Clean Code",
+    ],
+    featured: true,
+  },
+  {
+    id: "redes-computadores",
     title: "Redes de Computadores",
     institution: "Alura",
     period: "2022",
     duration: "41h",
     category: "Infraestrutura",
     description:
-      "Formação em fundamentos e prática de redes, políticas de acesso, protocolos de roteamento, IPv6 e redes Wi-Fi.",
+      "Estudos sobre fundamentos de redes de computadores, comunicação entre dispositivos, protocolos e infraestrutura de conectividade.",
     skills: [
-      "Redes",
+      "Redes de computadores",
       "TCP/IP",
-      "IPv6",
-      "Roteamento",
-      "ACL",
-      "Wi-Fi",
+      "Infraestrutura",
+      "Protocolos de rede",
     ],
-    credentialUrl: ALURA_CREDENTIAL_URL,
     featured: true,
   },
-
   {
-    title: "Desenvolva aplicações Web Acessíveis",
-    institution: "Alura",
-    period: "2022",
-    duration: "17h",
-    category: "Frontend",
-    description:
-      "Formação voltada à construção de interfaces web acessíveis, incluindo fundamentos de acessibilidade, HTML e componentes interativos.",
-    skills: [
-      "Acessibilidade Web",
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Frontend",
-      "UX",
-    ],
-    credentialUrl: ALURA_CREDENTIAL_URL,
-    featured: true,
-  },
-
-  {
-    title: "Desenvolvimento Pessoal G8 - ONE",
-    institution: "Alura · Oracle Next Education",
-    period: "2025",
-    duration: "30h",
-    category: "Desenvolvimento profissional",
-    description:
-      "Formação focada em autodesenvolvimento, produtividade, definição de metas, hábitos e posicionamento profissional.",
-    skills: [
-      "Autodesenvolvimento",
-      "Produtividade",
-      "Planejamento",
-      "Metas",
-      "LinkedIn",
-    ],
-    credentialUrl: ALURA_CREDENTIAL_URL,
-    featured: false,
-  },
-
-  {
-    title: "Lógica de Programação com JavaScript",
-    institution: "Alura",
-    period: "2022 — 2025",
-    duration: "12h",
-    category: "Programação",
-    description:
-      "Estudos práticos de lógica de programação utilizando JavaScript, com funções, listas e desenvolvimento de pequenos projetos.",
-    skills: [
-      "JavaScript",
-      "Lógica",
-      "Funções",
-      "Listas",
-      "Algoritmos",
-    ],
-    credentialUrl: ALURA_CREDENTIAL_URL,
-    featured: false,
-  },
-
-  {
-    title: "Desenvolvimento Frontend",
+    id: "gestao-servicos-ti",
+    title: "Gestão de Serviços de TI",
     institution: "Alura",
     period: "2022 — 2023",
-    duration: "16h",
-    category: "Frontend",
+    duration: "36h",
+    category: "Gestão de TI",
     description:
-      "Formação complementar em desenvolvimento web com HTML5, CSS3 e arquitetura CSS para criação de interfaces estruturadas e responsivas.",
+      "Estudos relacionados à organização, gestão e qualidade dos serviços de tecnologia da informação.",
     skills: [
-      "HTML5",
-      "CSS3",
-      "Arquitetura CSS",
-      "Flexbox",
-      "Web Design",
+      "Gestão de serviços",
+      "Processos de TI",
+      "Qualidade",
+      "Governança",
     ],
-    credentialUrl: ALURA_CREDENTIAL_URL,
-    featured: false,
+    featured: true,
   },
-
   {
-    title: "DevOps e Linux",
+    id: "linux-lpi",
+    title: "Linux e Preparatório LPI Essentials",
     institution: "Alura",
     period: "2022",
     duration: "16h",
-    category: "DevOps",
+    category: "Infraestrutura",
     description:
-      "Formação complementar em Linux, terminal, sistemas operacionais e fundamentos relacionados à certificação Linux LPI Essentials.",
+      "Estudos sobre utilização do terminal Linux, comandos, administração básica e fundamentos relacionados ao conteúdo preparatório LPI Essentials.",
     skills: [
       "Linux",
       "Terminal",
       "Shell",
-      "Sistemas Operacionais",
-      "Hardware",
-      "DevOps",
+      "Sistemas operacionais",
     ],
-    credentialUrl: ALURA_CREDENTIAL_URL,
-    featured: false,
   },
-
   {
-    title: "Microsoft Azure Fundamentals",
-    institution: "Alura · Microsoft AZ-900",
+    id: "azure-az900",
+    title: "Microsoft Azure Fundamentals — Parte 1",
+    institution: "Alura",
     period: "2023",
     duration: "8h",
     category: "Cloud",
     description:
-      "Formação introdutória nos fundamentos de computação em nuvem e conceitos essenciais relacionados ao Microsoft Azure.",
+      "Estudos introdutórios sobre computação em nuvem e os fundamentos da plataforma Microsoft Azure, relacionados à preparação AZ-900.",
     skills: [
-      "Azure",
+      "Microsoft Azure",
       "Cloud Computing",
-      "Infraestrutura",
-      "Serviços Cloud",
+      "Infraestrutura em nuvem",
     ],
-    credentialUrl: ALURA_CREDENTIAL_URL,
-    featured: false,
   },
-
   {
-    title: "React Native com Expo",
-    institution: "Alura",
-    period: "2022 — 2023",
-    duration: "8h",
-    category: "Mobile",
+    id: "comunicacao-assertiva",
+    title: "Comunicação Assertiva",
+    institution: "Rocketseat",
+    period: "2024 — 2025",
+    category: "Desenvolvimento profissional",
     description:
-      "Curso de desenvolvimento mobile utilizando React Native e Expo, com foco em navegação e estrutura de aplicações.",
+      "Desenvolvimento de habilidades de comunicação para colaboração, alinhamento de expectativas e relacionamento profissional.",
     skills: [
-      "React Native",
-      "Expo",
-      "JavaScript",
-      "Mobile",
-      "Navigation",
+      "Comunicação",
+      "Colaboração",
+      "Relacionamento profissional",
     ],
-    credentialUrl: ALURA_CREDENTIAL_URL,
-    featured: false,
   },
-
   {
-    title: "TI, Governança e Gestão",
-    institution: "Alura",
-    period: "2022 — 2023",
-    duration: "142h",
-    category: "Gestão & Negócios",
+    id: "metodologias-ageis",
+    title: "Metodologias Ágeis",
+    institution: "Rocketseat",
+    period: "2024 — 2025",
+    category: "Desenvolvimento profissional",
     description:
-      "Formação complementar envolvendo governança de TI, gestão de requisitos, serviços, qualidade, contratos, estratégia e alinhamento entre tecnologia e negócio.",
+      "Estudos sobre práticas e conceitos de metodologias ágeis aplicadas à organização e ao desenvolvimento de projetos.",
     skills: [
-      "Governança de TI",
-      "Gestão de Requisitos",
-      "IT Service Management",
-      "Gestão de Serviços",
-      "Processos",
-      "Negócios",
+      "Metodologias ágeis",
+      "Organização",
+      "Planejamento",
+      "Trabalho em equipe",
     ],
-    credentialUrl: ALURA_CREDENTIAL_URL,
-    featured: false,
+  },
+  {
+    id: "gestao-empresarial",
+    title: "Gestão Empresarial",
+    institution: "Visual Informática",
+    period: "2019",
+    duration: "144h",
+    category: "Formação complementar",
+    description:
+      "Formação complementar em fundamentos de gestão empresarial e utilização de ferramentas informatizadas para atividades administrativas.",
+    skills: [
+      "Gestão empresarial",
+      "Informática",
+      "Processos administrativos",
+    ],
   },
 ];
 
@@ -216,13 +174,20 @@ export const featuredCertifications = certifications.filter(
 );
 
 export const certificationCategories = [
-  "Programação",
-  "Frontend",
+  "Desenvolvimento",
   "Infraestrutura",
-  "DevOps",
   "Cloud",
-  "Mobile",
-  "Gestão & Negócios",
+  "Gestão de TI",
   "Desenvolvimento profissional",
+  "Formação complementar",
 ] as const;
 
+export const certificationStats = {
+  total: certifications.length,
+  featured: featuredCertifications.length,
+  institutions: [
+    "Alura",
+    "Rocketseat",
+    "Visual Informática",
+  ],
+};

@@ -1,4 +1,3 @@
-
 export interface PortfolioProfile {
   name: string;
   role: string;
@@ -25,4 +24,3 @@ export interface PortfolioData {
   metrics?: PortfolioMetric[];
   social?: PortfolioSocial[];
 }
-

@@ -1,3 +1,9 @@
+export interface ProjectDetails {
+  architecture: string;
+  backend: string;
+  database: string;
+  highlights: string[];
+}
 
 export interface Project {
   title: string;
@@ -8,5 +14,6 @@ export interface Project {
   featured?: boolean;
   status?: string;
   year?: string;
+  image?: string;
+  details?: ProjectDetails;
 }
-
